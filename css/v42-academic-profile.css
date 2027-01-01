@@ -1,0 +1,21 @@
+/* SIMA NH 4.2 Academic Master & User Avatar. Compatible with custom theme and dark mode. */
+.nh42-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.nh42-grid>.card{min-width:0}
+.nh42-grid .card-h{gap:8px;flex-wrap:wrap}
+.nh42-master-item{padding:12px 3px;border-bottom:1px solid var(--border,#d9e3e0);display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}
+.nh42-master-item:last-child{border-bottom:0}
+.nh42-master-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.nh42-master-item>.small{grid-column:1}
+.nh42-master-item>.btn{grid-column:2;grid-row:1/3}
+.nh42-compet{margin-top:16px}
+.nh42-compet-list{display:grid;gap:8px;margin-top:14px}
+.nh42-compet-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border,#d9e3e0);padding:10px 12px;border-radius:12px;flex-wrap:wrap}
+.nh42-compet-row>span:nth-child(2){flex:1;min-width:140px}
+.nh42-pages{color:var(--primary,#0f766e);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nh-user-photo{overflow:hidden;display:inline-flex;align-items:center;justify-content:center;padding:0;background:var(--surface,#f6faf8)}
+.nh-user-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.nh42-profile-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.nh42-profile-controls input[type=file]{display:none}
+.nh42-progress-tag{margin-top:4px;display:inline-flex}
+@media(max-width:840px){.nh42-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.nh42-compet-row{align-items:flex-start}.nh42-master-item{gap:5px}.nh42-profile-controls{flex-direction:column;align-items:stretch}}
