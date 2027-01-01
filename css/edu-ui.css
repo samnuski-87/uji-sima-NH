@@ -1,0 +1,333 @@
+/* SIMA NH Edu-SaaS visual layer v1.0
+ * Theme-aware: NEVER override --primary, --on-primary, or saved brand settings.
+ * All tints derive from the existing brand color and current light/dark palette.
+ */
+:root {
+  --edu-ease: cubic-bezier(.22, 1, .36, 1);
+  --edu-spring: cubic-bezier(.2, 1.16, .28, 1);
+  --edu-warm: color-mix(in srgb, var(--surface) 84%, #f2e0bd 16%);
+  --edu-mint: color-mix(in srgb, var(--surface) 65%, var(--primary-soft) 35%);
+  --edu-sky: color-mix(in srgb, var(--surface) 90%, #98cce2 10%);
+  --edu-peach: color-mix(in srgb, var(--surface) 85%, #f0cba2 15%);
+  --edu-depth: 0 12px 38px rgba(20, 65, 55, .075), 0 2px 7px rgba(20, 65, 55, .04);
+}
+
+/* Color and hierarchy: the dashboard is not one continuous white surface. */
+#app .main {
+  background:
+    radial-gradient(ellipse 640px 420px at 98% 1%, color-mix(in srgb, var(--primary-soft) 50%, transparent), transparent 82%),
+    radial-gradient(ellipse 520px 370px at 2% 23%, color-mix(in srgb, #edd8b1 17%, transparent), transparent 85%),
+    var(--bg);
+}
+#app .content { row-gap: 19px; padding-top: 16px; }
+#app .content > .hello {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px;
+  border: 1px solid color-mix(in srgb, var(--primary) 11%, var(--line));
+  border-radius: 23px;
+  background: linear-gradient(115deg, var(--edu-mint), var(--edu-warm));
+}
+#app .content > .hello::after {
+  content: ""; position: absolute; right: -55px; top: -84px;
+  width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  box-shadow: 0 0 0 40px color-mix(in srgb, var(--primary) 3%, transparent);
+}
+#app .hello .eyebrow { letter-spacing: .13em; color: var(--primary); }
+#app .page-head { padding: 4px 0 2px; }
+#app .page-head h1 { letter-spacing: -.035em; }
+#app .content .card, #app .content .ocard, #app .content .stat,
+#app .content .list-card { border-radius: 20px; }
+#app .content .card, #app .content .ocard, #app .content .list-card {
+  background: color-mix(in srgb, var(--surface) 96%, var(--edu-warm) 4%);
+  border-color: color-mix(in srgb, var(--line) 84%, var(--primary-soft) 16%);
+  box-shadow: 0 3px 16px rgba(28, 68, 57, .035);
+}
+#app .content .card-h h2 { letter-spacing: -.015em; }
+#app .content .stats { gap: 12px; }
+#app .content .stats > .stat {
+  min-width: 0; overflow: hidden; padding: 17px 16px;
+  background: var(--edu-mint);
+  border-color: color-mix(in srgb, var(--line) 70%, var(--primary-soft) 30%);
+  box-shadow: 0 4px 14px rgba(18,70,58,.035);
+}
+#app .content .stats > .stat:nth-child(4n+2) { background: var(--edu-warm); }
+#app .content .stats > .stat:nth-child(4n+3) { background: var(--edu-sky); }
+#app .content .stats > .stat:nth-child(4n+4) { background: var(--edu-peach); }
+#app .content .stats .stat::after { height: 3px; opacity: .3; }
+#app .content .stat .val { letter-spacing: -.045em; }
+#app .content .stat .lab { color: var(--fg-2); }
+#app .content .quick button {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--primary-soft) 30%);
+  border-color: var(--line);
+  transition: background-color .2s ease, border-color .2s ease, transform .22s var(--edu-ease);
+}
+#app .content .tabs { border: 1px solid var(--line); padding: 5px; }
+#app .content .tabs button.on { border-radius: 10px; }
+#app .content .sec { color: var(--fg); }
+#app .content .alert { border: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+#app .content .field input:focus-visible, #app .content .field select:focus-visible,
+#app .content .field textarea:focus-visible { outline-offset: 2px; }
+
+/* Desktop: soft sidebar, functional navigation, no decorative overlay on print. */
+@media (min-width:1024px) {
+  #app .sidebar {
+    background: linear-gradient(172deg, var(--edu-mint) 0%, var(--surface) 48%, var(--edu-warm) 120%);
+    border-right: 1px solid var(--line);
+    padding: 22px 13px;
+  }
+  #app .sb-brand { margin-bottom: 8px; padding-inline: 11px; }
+  #app .nav-item { border-radius: 14px; margin: 1px 0; min-height: 42px; }
+  #app .nav-item.on {
+    box-shadow: none;
+    background: var(--primary-soft);
+    border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+  #app .nav-item:not(.on):hover { background: var(--edu-mint); }
+  #app .content { padding-block: 22px 48px; }
+  #app .bnav { display: none !important; }
+}
+
+/* Floating capsule navigation for mobile + tablets. */
+@media (max-width:1023.98px) {
+  #app .main { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+  #app .bnav {
+    position: fixed;
+    z-index: 45;
+    left: 50%; right: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: min(calc(100% - 24px), 530px);
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 7px;
+    background: color-mix(in srgb, var(--surface) 93%, transparent);
+    border: 1px solid color-mix(in srgb, var(--line) 82%, var(--primary) 18%);
+    border-radius: 999px;
+    box-shadow: 0 14px 35px rgba(7, 49, 40, .18), 0 3px 10px rgba(7,49,40,.07);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    isolation: isolate;
+  }
+  #app .bnav::before {
+    content: "";
+    position: absolute; z-index: -1;
+    top: 7px; bottom: 7px; left: 7px;
+    width: calc((100% - 14px)/5);
+    border-radius: 999px;
+    background: var(--primary);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 29%, transparent);
+    transform: translateX(calc(var(--edu-nav-index, 0) * 100%));
+    transition: transform .35s var(--edu-spring), background-color .2s ease;
+  }
+  #app .bn {
+    z-index: 1;
+    border-radius: 999px;
+    padding: 9px 2px 8px;
+    min-height: 58px;
+    min-width: 0;
+    color: var(--fg-2);
+    font-size: 10px;
+    line-height: 1.1;
+    gap: 4px;
+    transition: color .22s ease, transform .2s ease;
+  }
+  #app .bn .ic { width: 21px; height: 21px; }
+  #app .bn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  #app .bn.on { color: var(--on-primary); background: transparent; }
+  #app .bn.on::before { display: none; }
+  html:not(.sima-edu-ready) #app .bnav::before { display: none; }
+  html:not(.sima-edu-ready) #app .bn.on { background: var(--primary); }
+  #app .bn:active { transform: scale(.94); }
+  #app .fab { bottom: calc(106px + env(safe-area-inset-bottom, 0px)); }
+  #app .topbar { background: color-mix(in srgb, var(--bg) 89%, transparent); backdrop-filter: blur(16px); }
+}
+@media (max-width:350px) {
+  #app .bnav { width: calc(100% - 14px); padding: 5px; }
+  #app .bnav::before { top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5); }
+  #app .bn { font-size: 9px; min-height: 55px; }
+}
+
+/* Spring bottom sheet. Retains original #sheetNav menu items and role checks. */
+#sheet { position: fixed; inset: 0; z-index: 75; display: block; pointer-events: auto; }
+#sheet[hidden] { display: none !important; }
+.sima-edu-ready #sheet { pointer-events: none; }
+.sima-edu-ready #sheet.is-open { pointer-events: auto; }
+#sheet .m-back {
+  background: rgba(12, 36, 30, .50);
+  opacity: 1;
+  transition: opacity .28s ease;
+  backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0);
+}
+.sima-edu-ready #sheet .m-back { opacity: 0; }
+#sheet.is-open .m-back { opacity: 1; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#sheet .sheet-card {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex; flex-direction: column;
+  width: 100%; height: auto;
+  max-height: min(76dvh, 720px);
+  padding: 0;
+  border-radius: 30px 30px 0 0;
+  background: var(--surface);
+  background: linear-gradient(180deg, var(--edu-mint), var(--surface) 35%);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, var(--primary) 15%);
+  box-shadow: 0 -18px 54px rgba(7, 37, 30, .20);
+  animation: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform .38s var(--edu-spring), height .34s var(--edu-ease);
+  will-change: transform;
+  overflow: hidden;
+  padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+}
+.sima-edu-ready #sheet:not(.is-open) .sheet-card { transform: translate3d(0, 110%, 0); }
+#sheet.is-open .sheet-card { transform: translate3d(0, 0, 0); }
+#sheet.is-expanded .sheet-card { height: min(82dvh, 740px); max-height: 82dvh; }
+#sheet .sheet-grab-hit {
+  width: 100%; height: 24px; flex: none;
+  display: grid; place-items: center;
+  border: 0; background: transparent; padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#sheet .sheet-grab-hit:active { cursor: grabbing; }
+#sheet .grab { width: 42px; height: 5px; border-radius: 20px; margin: 0; background: var(--line); }
+#sheet .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 20px 16px; gap: 12px; }
+#sheet .sheet-head h2 { font-size: 20px; letter-spacing: -.025em; }
+#sheet .sheet-head p { color: var(--muted); font-size: 12px; margin-top: 3px; }
+#sheet .sheet-close { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; place-items: center; }
+#sheet .sheet-nav {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  align-content: start;
+  padding: 4px 18px 14px;
+  overflow-y: auto; overscroll-behavior: contain;
+  flex: 1 1 auto;
+}
+#sheet .sheet-nav button {
+  display: flex; flex-direction: column; gap: 9px;
+  align-items: center; justify-content: center;
+  min-width: 0; min-height: 95px;
+  background: var(--edu-mint);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--primary-soft) 30%);
+  border-radius: 20px;
+  padding: 14px 7px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.3;
+  transition: transform .2s var(--edu-ease), background-color .2s, border-color .2s;
+}
+#sheet .sheet-nav button:nth-child(4n+2) { background: var(--edu-warm); }
+#sheet .sheet-nav button:nth-child(4n+3) { background: var(--edu-sky); }
+#sheet .sheet-nav button:nth-child(4n+4) { background: var(--edu-peach); }
+#sheet .sheet-nav button .ic { width: 25px; height: 25px; color: var(--primary); }
+#sheet .sheet-nav button.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+#sheet .sheet-nav button.on .ic { color: var(--primary); }
+#sheet .sheet-nav button span { overflow-wrap: anywhere; }
+#sheet .sheet-nav button .dot { right: 7px; top: 7px; left: auto; }
+#sheet .sheet-foot { flex: none; border-top: 1px solid var(--line); padding: 11px 22px 0; text-align: center; font-size: 11px; color: var(--muted); }
+body.sima-sheet-open { overflow: hidden; }
+@media (hover:hover) and (pointer:fine) {
+  #sheet .sheet-nav button:hover { border-color: var(--primary); transform: translateY(-3px); }
+  #app .content .quick button:hover { transform: translateY(-3px); }
+}
+
+/* Settings and print header should stay legible in every user-selected theme. */
+#app .swatches { padding: 10px; border: 1px solid var(--line); border-radius: 17px; background: var(--edu-warm); }
+#app .swatch { transition: transform .2s var(--edu-ease), outline-color .2s ease; }
+#app .swatch:hover, #app .swatch:focus-visible { transform: scale(1.08); }
+#app .logo-box { border-radius: 18px; }
+#app .doc-preview { border-radius: 18px; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --edu-depth: 0 12px 38px rgba(0,0,0,.25);
+    --edu-warm: color-mix(in srgb, var(--surface) 93%, #8e784e 7%);
+    --edu-sky: color-mix(in srgb, var(--surface) 93%, #5086a0 7%);
+    --edu-peach: color-mix(in srgb, var(--surface) 93%, #9e7653 7%);
+  }
+}
+:root[data-theme="dark"] {
+  --edu-depth: 0 12px 38px rgba(0,0,0,.25);
+  --edu-warm: color-mix(in srgb, var(--surface) 93%, #8e784e 7%);
+  --edu-sky: color-mix(in srgb, var(--surface) 93%, #5086a0 7%);
+  --edu-peach: color-mix(in srgb, var(--surface) 93%, #9e7653 7%);
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .bnav::before, #sheet .sheet-card, #sheet .m-back, #sheet .sheet-nav button { transition-duration: 0ms !important; animation: none !important; }
+}
+@media print {
+  #app .bnav, #sheet { display: none !important; }
+  #app .main, #app .content, #app .content .card { background: transparent !important; box-shadow: none !important; }
+}
+
+
+/* === Edu UI v1.1: independent floating-action button for Lainnya ===
+   Four role-aware primary destinations remain in the floating pill.
+   The fifth action is a separate, raised circular FAB, not a tab.
+   Accent colors deliberately inherit brand variables from Pengaturan. */
+#app .edu-more-fab { display: none; }
+@media (max-width: 1023.98px) {
+  #app .bnav {
+    left: auto;
+    right: max(94px, calc((100vw - 530px) / 2 + 92px));
+    transform: none;
+    width: min(calc(100vw - 108px), var(--edu-nav-fit, 436px));
+    grid-template-columns: repeat(var(--edu-nav-count, 4), minmax(0, 1fr));
+  }
+  #app .bnav::before { width: calc((100% - 14px) * var(--edu-nav-ratio, .25)); }
+  .sima-edu-ready #app .bnav:not(.edu-has-active)::before { opacity: 0; }
+  #app .edu-more-fab {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    z-index: 45;
+    width: 67px;
+    height: 67px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: max(12px, calc((100vw - 530px) / 2));
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--primary) 80%, var(--on-primary) 20%);
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+    box-shadow: 0 12px 27px color-mix(in srgb, var(--primary) 27%, transparent),
+                0 4px 9px rgba(8, 35, 29, .13);
+    transition: transform .22s var(--edu-spring), box-shadow .22s ease,
+                background-color .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #app .edu-more-fab.is-current { box-shadow: 0 0 0 3px var(--primary-soft),
+     0 12px 27px color-mix(in srgb, var(--primary) 28%, transparent); }
+  #app .edu-more-fab:active { transform: scale(.94); }
+  #app .edu-more-fab:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+  #app .edu-more-fab-symbol { position: relative; width: 24px; height: 24px; display: block; }
+  #app .edu-more-fab-symbol svg {
+    position: absolute; inset: 0; width: 24px; height: 24px;
+    transition: transform .28s var(--edu-spring), opacity .2s ease;
+  }
+  #app .edu-more-fab-grid { opacity: 1; transform: rotate(0deg) scale(1); }
+  #app .edu-more-fab-close { opacity: 0; transform: rotate(-35deg) scale(.55); }
+  #app .edu-more-fab.is-open .edu-more-fab-grid { opacity: 0; transform: rotate(35deg) scale(.55); }
+  #app .edu-more-fab.is-open .edu-more-fab-close { opacity: 1; transform: rotate(0deg) scale(1); }
+  #app .edu-more-fab-label { font-size: 10px; line-height: 1.1; font-weight: 800; letter-spacing: .01em; }
+  /* Keep the page-specific Add button separate and higher than this FAB. */
+  #app .fab { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 350px) {
+  #app .bnav { left: auto; right: 94px; width: min(calc(100vw - 101px), var(--edu-nav-fit, 436px)); }
+  #app .bnav::before { width: calc((100% - 10px) * var(--edu-nav-ratio, .25)); }
+  #app .edu-more-fab { right: 7px; width: 60px; height: 60px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  #app .edu-more-fab-label { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .edu-more-fab, #app .edu-more-fab-symbol svg { transition-duration: 0ms !important; }
+}
+@media print {
+  #app .edu-more-fab { display: none !important; }
+}

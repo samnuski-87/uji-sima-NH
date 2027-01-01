@@ -1,0 +1,205 @@
+/* SIMA NH Motion Layer v1.0 — safe, theme-aware enhancement for SIMA NH 4 */
+:root {
+  --nh-motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --nh-motion-shadow: 0 10px 34px rgba(13, 85, 73, .08), 0 2px 8px rgba(7, 45, 39, .045);
+}
+
+/* Lenis local integration rules; avoid another CSS CDN request when offline. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Keep original application layout, content, and colors intact. */
+#app .main { position: relative; isolation: isolate; }
+#app .main::before {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  top: 0; right: 0; width: min(65%, 700px); height: 430px;
+  background: radial-gradient(ellipse at top right, rgba(15,118,110,.085), transparent 72%);
+}
+#app .topbar {
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+#app .topbar.scrolled { box-shadow: 0 5px 16px rgba(12,67,57,.045); }
+#app .page-head h1, #app .hello h1 {
+  letter-spacing: -.03em; line-height: 1.2;
+}
+#app .content .card, #app .content .stat, #app .content .ocard,
+#app .content .list-card, #loginView .login-card, #setupView .login-card {
+  border-color: var(--line);
+  box-shadow: 0 2px 9px rgba(18, 70, 58, .035);
+  transition: box-shadow .23s ease, border-color .23s ease;
+}
+#app .content .card, #app .content .stat, #app .content .ocard {
+  border-radius: max(var(--r), 15px);
+}
+#app .stat { position: relative; }
+#app .stat::after {
+  content: ""; pointer-events: none; position: absolute; inset: 0 0 auto;
+  height: 2px; background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: .22;
+}
+#app .nav-item, #app .bn, #app .chip, #app .tabs button {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+#app .nav-item.on { box-shadow: inset 3px 0 var(--primary); }
+#app .btn.primary, #loginView .btn.primary, #setupView .btn.primary {
+  box-shadow: 0 3px 11px rgba(15,118,110,.13);
+}
+#app .btn, #loginView .btn, #setupView .btn {
+  transition: background-color .17s ease, border-color .17s ease, box-shadow .17s ease, scale .15s ease;
+}
+#loginView .login-hero, #setupView .login-hero { position: relative; isolation: isolate; overflow: hidden; }
+#loginView .login-hero::before, #setupView .login-hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 560px; height: 560px; right: -250px; top: -200px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.018);
+}
+#loginView .login-card, #setupView .login-card {
+  box-shadow: 0 16px 48px rgba(14,60,50,.10), 0 3px 12px rgba(14,60,50,.05);
+}
+/* The legacy modal slide animation is disabled only if Motion actually loaded. */
+.sima-motion-ready #modal .m-card, .sima-motion-ready #dialog .m-card {
+  animation: none;
+}
+#sessionView .card {
+  border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(12,65,55,.08);
+}
+/* ScrollTrigger word splitting preserves original accessible text in aria-label. */
+.sima-word-heading .sima-word-mask {
+  display: inline-block; overflow: hidden; vertical-align: baseline; padding-bottom: .11em; margin-bottom: -.11em;
+}
+.sima-word-heading .sima-word { display: inline-block; will-change: transform, opacity; }
+
+@media (hover: hover) and (pointer: fine) {
+  #app .content .card:hover, #app .content .stat:hover, #app .content .ocard:hover {
+    border-color: color-mix(in srgb, var(--primary) 29%, var(--line));
+    box-shadow: var(--nh-motion-shadow);
+  }
+  #app .btn:active, #loginView .btn:active, #setupView .btn:active { scale: .97; }
+  #app .nav-item:hover { color: var(--primary); }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --nh-motion-shadow: 0 12px 34px rgba(0,0,0,.22); }
+}
+:root[data-theme="dark"] { --nh-motion-shadow: 0 12px 34px rgba(0,0,0,.22); }
+@media (max-width: 700px) {
+  #app .main::before { width: 95%; height: 260px; opacity: .6; }
+  #app .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #app .content .card, #app .content .stat, #app .content .ocard { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  #app .content .card, #app .content .stat, #app .content .ocard,
+  #app .btn, #loginView .btn, #setupView .btn,
+  #app .nav-item, #app .bn, #app .chip, #app .tabs button {
+    transition-duration: 0ms !important; animation-duration: .01ms !important;
+  }
+  .sima-word-heading .sima-word { transform: none !important; opacity: 1 !important; }
+}
+@media print {
+  #app .main::before, #loginView .login-hero::before { display: none !important; }
+  .sima-word-heading .sima-word { transform: none !important; opacity: 1 !important; }
+  #app .content .card, #app .content .stat, #app .content .ocard { box-shadow: none !important; }
+}
+
+
+/* ========================================================================
+   SIMA NH Loading Experience — replaces the legacy stretched login grid.
+   Local CSS only: splash and connection errors work even when animation CDNs
+   are blocked. The indeterminate bar is deliberately NOT a fake percentage.
+   ======================================================================== */
+.nh-loader-screen {
+  position: fixed; inset: 0; z-index: 105;
+  display: grid; place-items: center; box-sizing: border-box;
+  min-height: 100vh; min-height: 100dvh;
+  padding: 30px 20px max(30px, env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(ellipse 65% 53% at 50% 41%, rgba(15,118,110,.105), transparent 82%),
+    radial-gradient(ellipse 30% 34% at 90% 14%, rgba(168,122,6,.07), transparent 90%),
+    var(--bg);
+  overflow-y: auto;
+  isolation: isolate;
+  text-align: center;
+}
+.nh-loader-screen::before {
+  content: ''; position: fixed; pointer-events: none;
+  width: min(90vw, 610px); aspect-ratio: 1; border: 1px solid var(--line);
+  border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  opacity: .30; z-index: -1;
+}
+.nh-loader-screen[hidden] { display: none !important; }
+.nh-loader-wrap { width: min(100%, 440px); margin: auto; display: grid; justify-items: center; gap: 13px; }
+.nh-loader-orbit { width: 136px; height: 136px; position: relative; display: grid; place-items: center; margin-bottom: 2px; }
+.nh-loader-emblem {
+  display: grid; place-items: center; width: 88px; height: 88px;
+  border-radius: 28px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(12, 83, 73,.13), 0 5px 14px rgba(12, 83, 73,.04);
+  z-index: 1; transform: rotate(-3deg);
+}
+.nh-loader-emblem .logo-mark, #splashLogo {
+  width: 62px; height: 62px; border-radius: 19px; margin: 0;
+  transform: rotate(3deg);
+}
+.nh-loader-emblem .logo-mark svg, #splashLogo svg { width: 60%; height: 60%; }
+.nh-orbit { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.nh-orbit-outer { border: 1px dashed rgba(15,118,110,.27); animation: nh-orbit-turn 18s linear infinite; }
+.nh-orbit-inner { inset: 12px; border: 1px solid rgba(15,118,110,.15); }
+.nh-loader-spark { position: absolute; width: 9px; height: 9px; border-radius: 50%; z-index: 2; box-shadow: 0 0 0 5px var(--bg); }
+.nh-spark-a { top: 15px; right: 19px; background: var(--gold-bright); animation: nh-spark 2.2s ease-in-out infinite; }
+.nh-spark-b { bottom: 23px; left: 11px; width: 7px; height: 7px; background: var(--primary); animation: nh-spark 2.2s ease-in-out .8s infinite; }
+.nh-loader-panel {
+  width: 100%; max-width: 410px; padding: 25px 26px 24px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 23px; box-shadow: 0 14px 48px rgba(15,78,66,.055);
+}
+.nh-loader-eyebrow { display: block; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .20em; margin-bottom: 8px; }
+.nh-loader-title { font-size: clamp(23px, 5vw, 28px); font-weight: 800; line-height: 1.28; letter-spacing: -.035em; color: var(--fg); margin: 0; text-wrap: balance; }
+.nh-loader-title span { color: var(--primary); }
+.nh-loader-subtitle { color: var(--fg-2); font-size: 13px; line-height: 1.6; margin: 9px auto 0; max-width: 31ch; }
+.nh-loader-progress {
+  width: min(100%, 270px); height: 5px; background: var(--surface-2);
+  border-radius: 999px; overflow: hidden; margin: 24px auto 16px;
+}
+.nh-loader-progress-bar {
+  display: block; width: 40%; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--gold-bright));
+  animation: nh-progress 1.65s cubic-bezier(.54, 0, .27, 1) infinite alternate;
+}
+.nh-loader-copy { margin: 2px auto 0; font-size: 12px; color: var(--muted); max-width: 38ch; overflow-wrap: anywhere; line-height: 1.55; }
+.nh-loader-footnote { margin: 7px 0 0; color: var(--primary); font-family: var(--arab); font-size: 25px; line-height: 1.7; opacity: .73; }
+.nh-loader-slow { margin-top: 15px; padding: 12px 11px 0; border-top: 1px solid var(--line); }
+.nh-loader-slow p { color: var(--fg-2); font-size: 11px; line-height: 1.6; }
+.nh-loader-slow button {
+  margin-top: 7px; padding: 7px 12px; color: var(--primary); font-size: 12px;
+  background: transparent; border: 0; border-radius: 8px; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer;
+}
+.nh-loader-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px auto 16px; }
+.nh-loader-actions .btn { min-width: 116px; }
+.nh-loader-error .nh-orbit-outer, .nh-loader-error .nh-loader-spark { animation: none; }
+.nh-loader-error .nh-loader-copy { color: var(--bad); }
+@keyframes nh-progress { 0% {transform: translateX(-110%);} 100% {transform: translateX(265%);} }
+@keyframes nh-orbit-turn { to {transform: rotate(360deg);} }
+@keyframes nh-spark { 0%,100% {transform: scale(.8);opacity: .66;} 50% {transform: scale(1.17);opacity: 1;} }
+@media (max-width: 480px) {
+  .nh-loader-screen { padding: 22px 18px max(22px, env(safe-area-inset-bottom, 0px)); }
+  .nh-loader-wrap { gap: 8px; }
+  .nh-loader-orbit { width: 116px; height: 116px; }
+  .nh-loader-emblem { width: 77px; height: 77px; border-radius: 23px; }
+  .nh-loader-emblem .logo-mark, #splashLogo { width: 55px; height: 55px; border-radius: 16px; }
+  .nh-loader-panel { padding: 24px 20px; border-radius: 20px; }
+  .nh-loader-footnote { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nh-loader-orbit *, .nh-loader-progress-bar { animation: none !important; }
+  .nh-loader-progress-bar { width: 100%; transform: none !important; opacity: .75; }
+}
+@media print { .nh-loader-screen { display: none !important; } }

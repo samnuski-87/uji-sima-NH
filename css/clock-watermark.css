@@ -1,0 +1,79 @@
+/* SIMA NH Clock & Yayasan watermark: lightweight presentation layer. */
+:root {
+  --nh-logo-login-opacity: .30;
+  --nh-logo-dashboard-opacity: .12;
+}
+/* Watermark is behind content but above the hero's solid background. */
+#loginView .login-hero { position: relative; isolation: isolate; }
+#loginView .login-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  pointer-events: none !important;
+  top: 6% !important;
+  bottom: 5% !important;
+  left: 12% !important;
+  right: 4% !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-image: url('../icons/logo%20yayasan.png') !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  opacity: var(--nh-logo-login-opacity) !important;
+}
+#loginView .login-hero > * { position: relative; z-index: 1; }
+#app .main { position: relative; isolation: isolate; }
+#app .main::after {
+  content: "" !important;
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  top: 20%; left: clamp(0px, 23%, 270px); right: 2%;
+  height: min(62vh, 540px);
+  background: url('../icons/logo%20yayasan.png') center / contain no-repeat;
+  opacity: var(--nh-logo-dashboard-opacity);
+}
+#app .topbar { z-index: 22; }
+#app .content { position: relative; z-index: 1; }
+#app .sidebar, #app .bnav, #app .edu-more-fab { z-index: 30; }
+.nh-live-clock {
+  display: inline-flex; align-items: baseline; flex-wrap: wrap;
+  gap: 3px 5px; max-width: 180px;
+  color: var(--fg-2); border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  border-radius: 14px; padding: 5px 9px;
+  font-size: 12px; line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.nh-clock-time { font-size: 15px; font-weight: 800; letter-spacing: .035em; font-variant-numeric: tabular-nums; }
+.nh-clock-zone { font-size: 10px; font-weight: 750; color: var(--primary); }
+.nh-live-clock .nh-clock-date { display: block; flex-basis: 100%; font-size: 9px; color: var(--muted); white-space: nowrap; }
+.nh-login-clock {
+  display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  align-self: flex-start; max-width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 999px; padding: 7px 12px;
+  background: color-mix(in srgb, var(--primary) 83%, transparent);
+  color: var(--on-primary); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.nh-login-clock .nh-clock-date { margin-right: 3px; font-weight: 500; }
+.nh-login-clock .nh-clock-time { font-size: 13px; }
+.nh-login-clock .nh-clock-zone { color: var(--on-primary); opacity: .83; }
+@media (max-width: 520px) {
+  .nh-live-clock { max-width: none; border: 0; padding: 1px 2px; background: none; gap: 2px; }
+  .nh-live-clock .nh-clock-date { display: none; }
+  .nh-live-clock .nh-clock-time { font-size: 13px; }
+  #app .main::after { left: 5%; right: 5%; top: 25%; height: 45vh; }
+  #loginView .login-hero::after { top: 14% !important; bottom: 2% !important; left: 17% !important; right: 0 !important; }
+  .nh-login-clock .nh-clock-date { font-size: 11px; }
+}
+@media print {
+  #app .main::after, #loginView .login-hero::after, .nh-live-clock, .nh-login-clock { display: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --nh-logo-login-opacity: .12; --nh-logo-dashboard-opacity: .04; }
+}

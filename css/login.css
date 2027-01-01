@@ -1,0 +1,260 @@
+/* SIMA NH Login Experience v2 — responsive and theme-aware.
+ * Scoped entirely to #loginView: dashboard, setup, print and business flows are unchanged.
+ * Dynamic custom brand colors come from the original --primary/--on-primary tokens.
+ */
+#loginView.login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  background:
+    radial-gradient(ellipse 70% 35% at 97% 95%, color-mix(in srgb, var(--primary-soft) 67%, transparent), transparent),
+    var(--bg);
+  isolation: isolate;
+}
+#loginView[hidden] { display: none !important; }
+#loginView .login-hero {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 13px;
+  padding: max(30px, env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) 102px max(22px, env(safe-area-inset-left, 0px));
+  border-radius: 0 0 36px 36px;
+  color: var(--on-primary);
+  background: linear-gradient(139deg,
+    color-mix(in srgb, var(--primary) 93%, #1b274c 7%) 0%,
+    var(--primary) 58%,
+    color-mix(in srgb, var(--primary) 86%, #193026 14%) 100%);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 20%, transparent);
+  overflow: hidden;
+}
+/* Soft orbital geometry; never hides text or intercepts taps. */
+#loginView .login-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: -135px; top: -145px;
+  width: 410px; height: 410px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: .16;
+  box-shadow: 0 0 0 54px color-mix(in srgb, currentColor 3%, transparent),
+              0 0 0 108px color-mix(in srgb, currentColor 2%, transparent);
+}
+#loginView .login-hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: -135px; bottom: -160px;
+  width: 360px; height: 360px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .09;
+}
+#loginView .brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(17px, 4.6vw, 22px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+#loginView .brand-row .logo-mark {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  flex: none;
+  background: color-mix(in srgb, var(--on-primary) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on-primary) 21%, transparent);
+}
+#loginView .brand-row .logo-mark.has-img { background: var(--surface); }
+#loginView .brand-row .logo-mark.has-img img { width: 100%; height: 100%; object-fit: contain; }
+#loginView .brand-row .app-name { min-width: 0; overflow-wrap: anywhere; }
+#loginView .login-hero-kicker {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 10px;
+  font-size: 10px; font-weight: 800;
+  letter-spacing: .13em; text-transform: uppercase;
+  opacity: .85;
+}
+#loginView .login-hero-kicker::before {
+  content: ""; width: 7px; height: 7px; border-radius: 100%;
+  background: #e6ca7b; box-shadow: 0 0 0 4px rgba(230,202,123,.14);
+}
+#loginView .ayat {
+  align-self: stretch;
+  font-family: var(--arab);
+  font-size: clamp(29px, 8vw, 43px);
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  font-weight: 700;
+  letter-spacing: 0;
+  overflow: visible;
+}
+#loginView .ayat-tr {
+  font-size: clamp(12px, 3.5vw, 14px);
+  line-height: 1.5;
+  max-width: 43ch;
+  margin: -5px 0 0;
+  opacity: .88;
+}
+#loginView #loginLembaga {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 5.9vw, 28px);
+  font-weight: 800;
+  line-height: 1.26;
+  max-width: 23ch;
+  overflow-wrap: anywhere;
+}
+#loginView .feat { display: none; }
+#loginView .login-box {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  margin: -66px 0 0;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  overflow: visible;
+}
+#loginView .login-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  align-self: auto;
+  gap: 15px;
+  width: 100%;
+  max-width: 470px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 5vw, 30px);
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, var(--surface) 20%);
+  border-radius: 25px;
+  box-shadow: 0 22px 45px rgba(11, 39, 35, .15), 0 3px 8px rgba(11, 39, 35, .055);
+  overflow: visible;
+  box-sizing: border-box;
+}
+#loginView .login-card-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 3px;
+  min-width: 0;
+}
+#loginView .login-card-icon {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+}
+#loginView .login-card-icon svg { width: 21px; height: 21px; }
+#loginView .login-card-head h2 { font-size: clamp(21px, 5vw, 25px); font-weight: 800; letter-spacing: -.04em; }
+#loginView .login-card-head p { font-size: 12px; line-height: 1.45; margin-top: 2px; }
+#loginView .field { gap: 7px; }
+#loginView .field label { font-size: 13px; font-weight: 700; color: var(--fg-2); }
+#loginView input:not([type=checkbox]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 91%, var(--bg) 9%);
+  font-size: 15px;
+  box-shadow: none;
+  padding: 12px 14px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#loginView input:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+#loginView .pw { position: relative; }
+#loginView .pw input { padding-right: 52px; }
+#loginView .pw .icon-btn { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; }
+#loginView #loginBtn {
+  min-height: 54px;
+  border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  box-shadow: 0 8px 19px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+#loginView #loginBtn:hover { filter: brightness(1.04); }
+#loginView .login-help { font-size: 11.5px; line-height: 1.5; max-width: 33ch; margin: 0 auto; }
+#loginView .login-footer {
+  margin: 5px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 10px;
+}
+#loginView .login-footer .login-footer-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+@media (min-width: 800px) {
+  #loginView.login {
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-content: stretch;
+    align-items: stretch;
+  }
+  #loginView .login-hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: center;
+    border-radius: 0 38px 38px 0;
+    padding: 52px clamp(30px, 5.2vw, 85px);
+    gap: 20px;
+  }
+  #loginView .login-hero-kicker { margin-top: 28px; }
+  #loginView .ayat { font-size: clamp(39px, 4.2vw, 63px); line-height: 1.65; }
+  #loginView .ayat-tr { font-size: 14px; max-width: 39ch; margin-top: -9px; }
+  #loginView #loginLembaga { font-size: clamp(24px, 2.6vw, 39px); max-width: 19ch; }
+  #loginView .feat { display: grid; gap: 12px; padding: 0; margin: 14px 0 0; font-size: 13px; }
+  #loginView .feat li::before { width: 7px; height: 7px; border-radius: 100%; background: #edcb81; flex: none; }
+  #loginView .login-box {
+    margin: 0;
+    padding: 46px clamp(20px, 4vw, 72px);
+    align-items: center;
+    align-self: center;
+  }
+  #loginView .login-card { max-width: 470px; padding: clamp(22px, 2.9vw, 35px); }
+}
+@media (min-width: 800px) and (max-width: 1050px) {
+  #loginView .login-hero { padding: 38px 28px; gap: 13px; }
+  #loginView .login-hero-kicker { margin-top: 10px; }
+  #loginView .feat { gap: 7px; font-size: 12px; }
+  #loginView .login-box { padding: 24px 22px; }
+}
+@media (max-width: 360px) {
+  #loginView .login-hero { padding-left: 17px; padding-right: 17px; padding-bottom: 91px; gap: 10px; }
+  #loginView .login-box { padding-left: 12px; padding-right: 12px; margin-top: -56px; }
+  #loginView .login-card { padding: 20px 17px; gap: 13px; }
+  #loginView .login-card-head { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loginView *, #loginView *::before, #loginView *::after { animation: none !important; transition: none !important; }
+}
