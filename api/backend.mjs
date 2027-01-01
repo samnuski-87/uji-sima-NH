@@ -18,7 +18,7 @@ function json(value, status = 200, extra = {}) {
 }
 
 function backendUrl() {
-  const value = (process.env.SIMA_GAS_URL || DEFAULT_GAS_URL).trim();
+  const value = String(process.env.SIMA_GAS_URL || '').trim();
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.hostname !== 'script.google.com' ||
